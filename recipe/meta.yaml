@@ -1,18 +1,18 @@
-{% set version = '2.3' %}
+{% set version = "2.4" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
   name: r-matrixeqtl
-  version: '{{ version|replace("-", "_") }}'
+  version: {{ version|replace("-", "_") }}
 
 source:
   url:
     - {{ cran_mirror }}/src/contrib/MatrixEQTL_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/MatrixEQTL/MatrixEQTL_{{ version }}.tar.gz
-  sha256: 881acaba080a836e71302f06b11cbc78c6a5fdbc89d6c8979b84c81657812683
+  sha256: f7ed1c5a1ade65e2ed75431e36df6fdaf5db70d6c25b09866605abbe8db017c4
 
 build:
-  number: 6
+  number: 0
   noarch: generic
   rpaths:
     - lib/R/lib/
@@ -34,13 +34,8 @@ test:
 about:
   home: http://www.bios.unc.edu/research/genomic_software/Matrix_eQTL/
   license: LGPL-3
-  summary: Matrix eQTL is designed for fast eQTL analysis on large datasets. Matrix eQTL can
-    test for association between genotype and gene expression using linear regression
-    with either additive or ANOVA genotype effects. The models can include covariates
-    to account for factors as population stratification, gender, and clinical variables.
-    It also supports models with heteroscedastic and/or correlated errors, false discovery
-    rate estimation and separate treatment of local (cis) and distant (trans) eQTLs.
-    For more details see Shabalin (2012) <doi:10.1093/bioinformatics/bts163>.
+  summary: Matrix eQTL is designed for fast eQTL analysis on large datasets. Matrix eQTL can test for association between genotype and gene expression using linear regression with either additive or ANOVA genotype effects. The models can include covariates to account for factors as population stratification, gender, 
+    and clinical variables. It also supports models with heteroscedastic and/or correlated errors, false discovery rate estimation and separate treatment of local (cis) and distant (trans) eQTLs. For more details see Shabalin (2012) <doi:10.1093/bioinformatics/bts163>.
   license_family: LGPL
   license_file:
     - '{{ environ["PREFIX"] }}/lib/R/share/licenses/LGPL-3'
